@@ -1,0 +1,24 @@
+# University Policy RAG — dependencies (see plan.md §4)
+# Pin exact versions once the environment is set up in Stage 2.
+
+pydantic>=2.5
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+beautifulsoup4>=4.12
+# trafilatura>=1.8        # optional: better HTML main-content extraction
+
+# Retrieval
+rank-bm25>=0.2.2
+sentence-transformers>=2.3
+
+# Document loading / chunking scaffolding
+langchain-community>=0.2
+langchain-text-splitters>=0.2
+langchain-core>=0.2
+
+# Optional evaluation
+ragas>=0.1
+
+# Tests
+pytest>=7.4
