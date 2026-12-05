@@ -1,5 +1,6 @@
 # University Policy RAG — dependencies (see plan.md §4)
 # Pin exact versions once the environment is set up in Stage 2.
+#note python=3.12
 
 pydantic>=2.5
 pandas>=2.0

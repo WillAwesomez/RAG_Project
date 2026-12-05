@@ -55,26 +55,28 @@ class Settings(BaseModel):
 
 def default_settings() -> Settings:
     """Return a fresh :class:`Settings` with all default values.
-
-    Implementation: simply ``return Settings()``.
     """
-    raise NotImplementedError("TODO: return Settings()")
+    return Settings()
 
 
 def load_settings(path: str | Path | None = None) -> Settings:
     """Load settings from a JSON file, or return defaults when ``path`` is None.
-
-    Implementation:
-      - If ``path`` is None, call :func:`default_settings`.
-      - Else read the file, ``json.load`` it, and ``return Settings(**data)``.
-      - (Optional) also merge env vars later, e.g. for the LLM API key.
     """
-    raise NotImplementedError("TODO: read JSON and construct Settings")
+    if not path:
+        return default_settings()
+    if isinstance(path, str):
+        path = Path(path)
+
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+        return Settings(**data)
+        
+    
 
 
 def save_settings(settings: Settings, path: str | Path) -> None:
     """Persist ``settings`` to a JSON file (used to record each run's config).
-
-    Implementation: ``path.write_text(json.dumps(settings.model_dump(), indent=2))``.
     """
-    raise NotImplementedError("TODO: write settings as JSON")
+    if isinstance(path, str):
+        path = Path(path)
+    path.write_text(json.dumps(settings.model_dump(mode="json"), indent=2))
