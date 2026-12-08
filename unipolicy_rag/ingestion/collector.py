@@ -10,6 +10,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import requests
+from bs4 import BeautifulSoup
+from datetime import datetime, timezone
+import time
+from typing import Any, cast
+
 from ..models import SourceDocument
 
 
@@ -22,7 +28,21 @@ def fetch_page(url: str) -> tuple[int, str]:
       - Catch connection errors and return a non-200 status (e.g. 0) so the
         caller can skip rather than crash the whole collection run.
     """
-    raise NotImplementedError("TODO: fetch with requests")
+    try:
+        headers = {
+            "Accept": "application/json",
+            "User-Agent": "my-python-client/1.0",
+        }
+        response = requests.get(url=url, timeout=30, headers=headers)
+        response.raise_for_status()
+        return (response.status_code, response.text)
+    except requests.exceptions.HTTPError as err:
+        print(f"HTTP error occurred: {err} (Status code: {response.status_code})")
+    except requests.exceptions.RequestException as err:
+        # Catches network-level errors like timeouts or DNS failures
+        print(f"Network error occurred: {err}")
+    return (0, "error")
+
 
 
 def extract_main_text(html: str) -> str:
@@ -34,7 +54,19 @@ def extract_main_text(html: str) -> str:
       - ``trafilatura.extract(html)`` (much better main-content extraction).
         See: https://trafilatura.readthedocs.io/
     """
-    raise NotImplementedError("TODO: extract text")
+    if not html or not html.strip():
+        return ""
+
+    soup = BeautifulSoup(html, "lxml")
+    container = soup.find("main") or soup.find("article") or soup.body or soup
+
+    for tag in container(["script", "style", "noscript", "nav", "header", "footer", "aside"]):
+        tag.decompose()
+
+    raw_text = container.get_text("\n")
+    lines = [line.strip() for line in raw_text.splitlines()]
+    return "\n".join(line for line in lines if line)
+    
 
 
 def save_raw(doc_id: str, content: str, fmt: str, out_dir: Path) -> Path:
@@ -43,7 +75,19 @@ def save_raw(doc_id: str, content: str, fmt: str, out_dir: Path) -> Path:
     Implementation: ``out_dir.mkdir(parents=True, exist_ok=True)`` then write
     the file (bytes for pdf, text for html/txt). Return the ``Path``.
     """
-    raise NotImplementedError("TODO: write file and return path")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clean_fmt = fmt.lstrip(".").lower()
+    out_path = out_dir / f"{doc_id}.{clean_fmt}"
+
+    if clean_fmt == "pdf":
+        data = content if isinstance(content, bytes) else content.encode("latin-1")
+        out_path.write_bytes(data)
+    else:
+        text = content.decode("utf-8") if isinstance(content, bytes) else content
+        out_path.write_text(text, encoding="utf-8")
+
+    return out_path
 
 
 def collect_documents(urls: dict[str, str], out_dir: Path, *, delay_s: float = 1.0) -> list[SourceDocument]:
@@ -61,7 +105,20 @@ def collect_documents(urls: dict[str, str], out_dir: Path, *, delay_s: float = 1
         later). ``time.sleep(delay_s)`` between requests.
       - Skip and record failures; do not crash on one bad URL.
     """
-    raise NotImplementedError("TODO: loop over urls and build SourceDocuments")
+    sources = []
+    for doc_id, url in urls.items():
+        status_code, html = fetch_page(url=url)
+        if status_code == 0:
+            print('ERROR: fetching page: ', url)
+            continue
+        main_text = extract_main_text(html=html)
+        out_path = save_raw(doc_id=doc_id, content=main_text, fmt='text', out_dir=out_dir)
+        captured_date =   datetime.now(timezone.utc).date().strftime("%Y-%m-%d")
+        source = SourceDocument(doc_id=doc_id, file_format='text', file_path=str(out_path), source_url=url, captured_date=captured_date, title='test'+doc_id)
+        sources.append(source)
+        time.sleep(delay_s)
+    
+    return sources
 
 
 def build_manifest(docs: list[SourceDocument], path: Path) -> None:
@@ -70,12 +127,22 @@ def build_manifest(docs: list[SourceDocument], path: Path) -> None:
     Implementation: convert each doc to a dict via ``doc.model_dump()``, build
     a ``pandas.DataFrame``, ``df.to_csv(path, index=False)``.
     """
-    raise NotImplementedError("TODO: model_dump -> DataFrame -> to_csv")
-
+    
+    df = pd.DataFrame([doc.model_dump() for doc in docs])
+    
+    df.to_csv(path_or_buf=path, index=False)
 
 def load_manifest(path: Path) -> list[SourceDocument]:
     """Read the manifest CSV back into a list of :class:`SourceDocument`.
 
     Implementation: ``pd.read_csv(path)`` then ``SourceDocument(**row)`` per row.
     """
-    raise NotImplementedError("TODO: read CSV and rehydrate models")
+    
+    df = pd.read_csv(path)
+    df = df.where(pd.notna(df), None)
+    sources = []
+    for record in df.to_dict(orient='records'):
+        row = cast(dict[str, Any], record)
+        source = SourceDocument(**row)
+        sources.append(source)
+    return sources

@@ -23,7 +23,7 @@ class SourceDocument(BaseModel):
     """
 
     doc_id: str
-    title: str
+    title: str | None = None
     source_url: str
     file_path: str
     file_format: FileFormat
