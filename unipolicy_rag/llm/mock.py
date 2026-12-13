@@ -8,23 +8,23 @@ from __future__ import annotations
 
 from .base import LLMClient
 
+#: A fixed, clearly-marked, non-refusing answer (no abstention keywords).
+_MOCK_ANSWER = "The university policy allows students to withdraw from a course within the published deadline."
+
 
 class MockLLMClient(LLMClient):
-    """Returns a canned, clearly-marked answer regardless of input.
+    """Returns a canned answer regardless of input.
 
     Useful for testing the plumbing (runner, parsing, eval) before wiring a
-    real model. Replace with a concrete client in Stage 2.
+    real model. Replace with a concrete client once the provider is chosen.
     """
 
     def __init__(self) -> None:
-        ...
+        self._answer = _MOCK_ANSWER
 
     @property
     def name(self) -> str:
-        raise NotImplementedError("TODO: return a label like 'mock'")
+        return "mock"
 
     def generate(self, prompt: str, *, system: str | None = None) -> str:
-        """Return a fixed placeholder string (no real generation)."""
-        raise NotImplementedError(
-            "TODO: return a fixed string that downstream code can parse as a non-abstained answer"
-        )
+        return self._answer

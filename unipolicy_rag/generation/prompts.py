@@ -25,28 +25,24 @@ RAG_SYSTEM_INSTRUCTION = (
 
 
 def build_standalone_prompt(question: Question) -> str:
-    """Build the user prompt for the no-retrieval configuration.
-
-    Implementation: return just the question text (optionally prefixed with a
-    one-line task header). No passages are included.
-    """
-    raise NotImplementedError("TODO: return a prompt containing only the question")
+    """Build the user prompt for the no-retrieval configuration."""
+    return f"Question: {question.text}\nAnswer:"
 
 
 def format_passages(passages: list[RetrievedPassage]) -> str:
-    """Render retrieved passages into a numbered, citable text block.
+    """Render retrieved passages into a citable text block.
 
-    Implementation: for each passage, emit a line like
-    ``[id] text`` (using the passage's ``passage_id``) separated by blank lines.
-    The id is what the model will cite back in brackets.
+    Each passage is emitted as ``[passage_id] text`` so the model can cite the
+    id back in brackets.
     """
-    raise NotImplementedError("TODO: render [id] text blocks")
+    return "\n\n".join(f"[{p.passage_id}] {p.text}" for p in passages)
 
 
 def build_rag_prompt(question: Question, passages: list[RetrievedPassage]) -> str:
-    """Build the user prompt for both RAG configurations.
-
-    Implementation: combine the question text with :func:`format_passages`, and
-    add a closing line like "Answer the question and cite supporting passage ids."
-    """
-    raise NotImplementedError("TODO: combine question + passages + cite instruction")
+    """Build the user prompt for both RAG configurations."""
+    return (
+        f"Question: {question.text}\n\n"
+        f"Relevant passages:\n{format_passages(passages)}\n\n"
+        "Answer the question using only the passages above and cite "
+        "supporting passage ids in brackets."
+    )

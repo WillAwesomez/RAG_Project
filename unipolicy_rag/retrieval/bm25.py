@@ -7,47 +7,48 @@ See: https://github.com/dorianbrown/rank_bm25
 """
 from __future__ import annotations
 
+import re
+
+from rank_bm25 import BM25Okapi
+
 from ..models import Passage, RetrievedPassage
 from .base import Retriever
+
+#: Keep lowercase words, numbers, and apostrophes (so "don't" stays one token).
+_TOKEN_RE = re.compile(r"[a-z0-9']+")
 
 
 class BM25Retriever(Retriever):
     """BM25 keyword retrieval over passages."""
 
     def __init__(self) -> None:
-        """Create an empty retriever; call :meth:`index` before :meth:`retrieve`.
-
-        Implementation: store ``self._passages: list[Passage] = []`` and
-        ``self._bm25 = None``.
-        """
-        ...
+        self._passages: list[Passage] = []
+        self._bm25: BM25Okapi | None = None
 
     def _tokenize(self, text: str) -> list[str]:
-        """Tokenize text into lowercase word tokens.
-
-        Implementation: ``re.findall(r"[a-z0-9']+", text.lower())`` is a simple,
-        dependency-free choice. For better accuracy you may use ``nltk`` word
-        tokenization + stopword removal — document your choice.
-        """
-        raise NotImplementedError("TODO: lowercase and split into word tokens")
+        return _TOKEN_RE.findall(text.lower())
 
     def index(self, passages: list[Passage]) -> None:
-        """Build the BM25 index from ``passages``.
-
-        Implementation:
-          - ``self._passages = passages``.
-          - ``corpus = [self._tokenize(p.text) for p in passages]``.
-          - ``self._bm25 = BM25Okapi(corpus)``.
-        """
-        raise NotImplementedError("TODO: tokenize corpus and build BM25Okapi")
+        self._passages = passages
+        corpus = [self._tokenize(p.text) for p in passages]
+        self._bm25 = BM25Okapi(corpus)
 
     def retrieve(self, query: str, k: int) -> list[RetrievedPassage]:
-        """Return top-``k`` passages by BM25 score.
+        if self._bm25 is None:
+            raise RuntimeError("index() must be called before retrieve()")
 
-        Implementation:
-          - ``scores = self._bm25.get_scores(self._tokenize(query))``.
-          - ``top_idx = sorted(range(len(scores)), key=lambda i: -scores[i])[:k]``.
-          - Build a :class:`RetrievedPassage` per index with ``rank`` (1-based),
-            ``score``, ``passage_id``, and ``text``.
-        """
-        raise NotImplementedError("TODO: score query and map top-k to RetrievedPassage")
+        scores = self._bm25.get_scores(self._tokenize(query))
+        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
+
+        results: list[RetrievedPassage] = []
+        for rank, idx in enumerate(order, start=1):
+            passage = self._passages[idx]
+            results.append(
+                RetrievedPassage(
+                    passage_id=passage.passage_id,
+                    score=float(scores[idx]),
+                    rank=rank,
+                    text=passage.text,
+                )
+            )
+        return results

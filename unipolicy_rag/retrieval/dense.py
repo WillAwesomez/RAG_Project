@@ -3,6 +3,10 @@
 We use ``sentence-transformers`` to embed passages and queries, then rank by
 cosine similarity with plain numpy (the corpus is small, so no vector DB).
 
+``sentence_transformers`` (which pulls in torch) is imported lazily inside
+``__init__`` so this module — and everything that imports it — stays importable
+without the heavy ML dependencies installed.
+
 See: https://www.sbert.net/ · model: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 """
 from __future__ import annotations
@@ -17,40 +21,42 @@ class DenseRetriever(Retriever):
     """Embedding-based retrieval over passages."""
 
     def __init__(self, model_name: str = "all-MiniLM-L6-v2") -> None:
-        """Create a retriever and load the embedding model.
+        from sentence_transformers import SentenceTransformer
 
-        Implementation:
-          - ``from sentence_transformers import SentenceTransformer``.
-          - ``self._model = SentenceTransformer(model_name)``.
-          - ``self._passages: list[Passage] = []`` and ``self._matrix = None``.
-        """
-        ...
+        self._model = SentenceTransformer(model_name)
+        self._passages: list[Passage] = []
+        self._matrix: np.ndarray | None = None
 
     def _embed(self, texts: list[str]) -> np.ndarray:
-        """Embed a list of texts into a 2D float array of shape (n, dim).
-
-        Implementation: ``self._model.encode(texts, normalize_embeddings=True,
-        convert_to_numpy=True)``. Normalizing makes cosine similarity equal to
-        a simple dot product.
-        """
-        raise NotImplementedError("TODO: encode and normalize embeddings")
+        # normalize_embeddings makes cosine similarity equal a dot product.
+        embeddings = self._model.encode(
+            texts,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+        )
+        return np.asarray(embeddings)
 
     def index(self, passages: list[Passage]) -> None:
-        """Embed all passages and store the matrix.
-
-        Implementation: ``self._passages = passages`` then
-        ``self._matrix = self._embed([p.text for p in passages])``.
-        """
-        raise NotImplementedError("TODO: embed corpus into a matrix")
+        self._passages = passages
+        self._matrix = self._embed([p.text for p in passages])
 
     def retrieve(self, query: str, k: int) -> list[RetrievedPassage]:
-        """Return top-``k`` passages by cosine similarity to the query.
+        if self._matrix is None:
+            raise RuntimeError("index() must be called before retrieve()")
 
-        Implementation:
-          - ``q = self._embed([query])[0]``.
-          - ``scores = self._matrix @ q`` (valid because embeddings are
-            L2-normalized).
-          - Take top-``k`` indices (``np.argsort(-scores)[:k]``) and build
-            :class:`RetrievedPassage` objects with 1-based rank.
-        """
-        raise NotImplementedError("TODO: dot product, argsort top-k, map to RetrievedPassage")
+        q = self._embed([query])[0]
+        scores = self._matrix @ q  # dot product == cosine (normalized embeddings)
+        top_idx = np.argsort(-scores)[:k]
+
+        results: list[RetrievedPassage] = []
+        for rank, idx in enumerate(top_idx, start=1):
+            passage = self._passages[int(idx)]
+            results.append(
+                RetrievedPassage(
+                    passage_id=passage.passage_id,
+                    score=float(scores[idx]),
+                    rank=rank,
+                    text=passage.text,
+                )
+            )
+        return results

@@ -30,7 +30,7 @@ def fetch_page(url: str) -> tuple[int, str]:
     """
     try:
         headers = {
-            "Accept": "application/json",
+            "Accept": "text/html",
             "User-Agent": "my-python-client/1.0",
         }
         response = requests.get(url=url, timeout=30, headers=headers)
@@ -114,7 +114,7 @@ def collect_documents(urls: dict[str, str], out_dir: Path, *, delay_s: float = 1
         main_text = extract_main_text(html=html)
         out_path = save_raw(doc_id=doc_id, content=main_text, fmt='text', out_dir=out_dir)
         captured_date =   datetime.now(timezone.utc).date().strftime("%Y-%m-%d")
-        source = SourceDocument(doc_id=doc_id, file_format='text', file_path=str(out_path), source_url=url, captured_date=captured_date, title='test'+doc_id)
+        source = SourceDocument(doc_id=doc_id, file_format='text', file_path=str(out_path), source_url=url, captured_date=captured_date)
         sources.append(source)
         time.sleep(delay_s)
     

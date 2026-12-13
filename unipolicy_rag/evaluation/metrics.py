@@ -1,8 +1,8 @@
 """Core evaluation metrics for the three configurations.
 
-Recall@k is computed automatically from retrieved passages. Correctness and
-citation support are decided by human review (or an LLM judge) and recorded
-separately; the functions here provide the scoring rules and aggregation.
+Recall@k is computed automatically from retrieved passages. Correctness is a
+human-review decision; citation support and abstention get heuristic defaults
+here but remain weak evidence (the proposal's primary method is human review).
 """
 from __future__ import annotations
 
@@ -10,37 +10,38 @@ from ..models import Answer, Question, RetrievedPassage
 
 
 def recall_at_k(question: Question, retrieved: list[RetrievedPassage], k: int) -> float:
-    """Return 1.0 if any gold supporting passage is in the top-``k``, else 0.0.
-
-    Implementation: intersect ``question.supporting_passage_ids`` with the first
-    ``k`` retrieved ids; return ``1.0`` if non-empty, else ``0.0``.
-    """
-    raise NotImplementedError("TODO: check overlap of gold ids with top-k")
+    """Return 1.0 if any gold supporting passage is in the top-``k``, else 0.0."""
+    if not question.supporting_passage_ids:
+        return 0.0
+    gold = set(question.supporting_passage_ids)
+    top = {r.passage_id for r in retrieved[:k]}
+    return 1.0 if gold & top else 0.0
 
 
 def mean_recall(results: list[tuple[Question, list[RetrievedPassage]]], k: int) -> float:
-    """Average :func:`recall_at_k` across all (question, retrieved) pairs.
+    """Average :func:`recall_at_k` across all (question, retrieved) pairs."""
+    if not results:
+        return 0.0
+    return sum(recall_at_k(q, r, k) for q, r in results) / len(results)
 
-    Implementation: ``sum(...) / len(results)`` (guard against empty list).
+
+def citation_supported(answer: Answer, passages: list[RetrievedPassage]) -> bool:
+    """Weak heuristic for citation support (not a substitute for human review).
+
+    Returns True if the answer abstains (no claims to support) or every cited id
+    is among the retrieved passages. A non-abstained answer with zero citations
+    is treated as unsupported.
     """
-    raise NotImplementedError("TODO: average recall over results")
+    if answer.abstained:
+        return True
+    if not answer.citations:
+        return False
+    retrieved_ids = {p.passage_id for p in passages}
+    return all(c in retrieved_ids for c in answer.citations)
 
 
-def citation_supported(answer: Answer, passages: list[RetrievedPassage]) -> bool | None:
-    """Whether the answer's claims are backed by its cited passages.
-
-    NOTE: This is a *human-review* decision in our study (the proposal's primary
-    method). This function is a placeholder that returns ``None`` (needs human
-    judgment). You may later implement a naive heuristic (every citation exists
-    and non-empty when not abstained), but treat its output as weak evidence.
-    """
-    raise NotImplementedError("TODO: (optional) heuristic; return None for human review")
-
-
-def abstention_correct(question: Question, answer: Answer) -> bool | None:
-    """True if the system abstained exactly when evidence was insufficient.
-
-    Implementation: if ``question.evidence_sufficient`` is True, correct means
-    ``not answer.abstained``; if False, correct means ``answer.abstained``.
-    """
-    raise NotImplementedError("TODO: compare abstained vs evidence_sufficient")
+def abstention_correct(question: Question, answer: Answer) -> bool:
+    """True if the system abstained exactly when evidence was insufficient."""
+    if question.evidence_sufficient:
+        return not answer.abstained
+    return answer.abstained
