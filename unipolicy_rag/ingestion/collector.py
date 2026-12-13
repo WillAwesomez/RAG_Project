@@ -14,7 +14,6 @@ import requests
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone
 import time
-from typing import Any, cast
 
 from ..models import SourceDocument
 
@@ -30,8 +29,13 @@ def fetch_page(url: str) -> tuple[int, str]:
     """
     try:
         headers = {
-            "Accept": "text/html",
-            "User-Agent": "my-python-client/1.0",
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Safari/537.36"
+            ),
         }
         response = requests.get(url=url, timeout=30, headers=headers)
         response.raise_for_status()
@@ -139,10 +143,9 @@ def load_manifest(path: Path) -> list[SourceDocument]:
     """
     
     df = pd.read_csv(path)
-    df = df.where(pd.notna(df), None)
     sources = []
-    for record in df.to_dict(orient='records'):
-        row = cast(dict[str, Any], record)
-        source = SourceDocument(**row)
-        sources.append(source)
+    for record in df.to_dict(orient="records"):
+        # NaN (from empty CSV cells) must become None for `str | None` fields.
+        row = {k: (None if pd.isna(v) else v) for k, v in record.items()}
+        sources.append(SourceDocument(**row))
     return sources

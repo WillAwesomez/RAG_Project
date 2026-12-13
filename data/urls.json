@@ -1,119 +1,33 @@
 [
-  {
-    "doc_id": "withdrawal_policy",
-    "url": "https://registrar.umbc.edu/registration/information-about-withdrawal-and-absence/",
-    "title": "Absences, Withdrawal, and Re-Enrollment",
-    "topic": "withdrawal",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "academic_probation",
-    "url": "https://advising.umbc.edu/probation/",
-    "title": "Academic Warning and Probation",
-    "topic": "academic_standing",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "suspension_dismissal",
-    "url": "https://advising.umbc.edu/suspension-and-dismissal/",
-    "title": "Academic Suspension and Dismissal",
-    "topic": "academic_standing",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_overview",
-    "url": "https://sbs.umbc.edu/drop-and-withdrawal/",
-    "title": "Drop and Withdraw",
-    "topic": "withdrawal",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "repeat_petitions",
-    "url": "https://academicsuccess.umbc.edu/academic-policy/",
-    "title": "Undergraduate Academic Policy (Course Repeat & Petitions)",
-    "topic": "repeat",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "registration_hub",
-    "url": "https://registrar.umbc.edu/registration/",
-    "title": "Registration & Withdrawal",
-    "topic": "registration",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "reenrollment",
-    "url": "https://enrollment.umbc.edu/absences_withdrawals_reenrollment/",
-    "title": "Absences, Withdrawals, and Re-enrollment",
-    "topic": "reenrollment",
-    "academic_year": "2026-2027",
-    "temporal": false,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_fall2026",
-    "url": "https://sbs.umbc.edu/fall-2026-drop-withdraw/",
-    "title": "Fall 2026 Drop/Withdraw Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2026-2027",
-    "temporal": true,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_spring2026",
-    "url": "https://sbs.umbc.edu/archived/drop-withdrawal-spring-2026/",
-    "title": "Spring 2026 Drop/Withdrawal Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2025-2026",
-    "temporal": true,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_fall2023",
-    "url": "https://sbs.umbc.edu/archived/fall-2023-drop-withdrawal/",
-    "title": "Fall 2023 Drop/Withdrawal Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2023-2024",
-    "temporal": true,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_spring2022",
-    "url": "https://sbs.umbc.edu/archived/spring-2022-drop-withdrawal/",
-    "title": "Spring 2022 Drop/Withdrawal Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2021-2022",
-    "temporal": true,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_fall2021",
-    "url": "https://sbs.umbc.edu/archived/fall-2021-drop-withdrawal/",
-    "title": "Fall 2021 Drop/Withdrawal Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2021-2022",
-    "temporal": true,
-    "verified": true
-  },
-  {
-    "doc_id": "drop_withdraw_fall2019",
-    "url": "https://sbs.umbc.edu/archived/fall-2019-drop-withdrawal/",
-    "title": "Fall 2019 Drop/Withdrawal Schedule",
-    "topic": "withdrawal_deadline",
-    "academic_year": "2019-2020",
-    "temporal": true,
-    "verified": true
-  }
+  {"doc_id": "withdrawal_policy", "url": "https://registrar.umbc.edu/registration/information-about-withdrawal-and-absence/", "title": "Absences, Withdrawal, and Re-Enrollment", "topic": "withdrawal", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "academic_probation", "url": "https://advising.umbc.edu/probation/", "title": "Academic Warning and Probation", "topic": "academic_standing", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "suspension_dismissal", "url": "https://advising.umbc.edu/suspension-and-dismissal/", "title": "Academic Suspension and Dismissal", "topic": "academic_standing", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "drop_withdraw_overview", "url": "https://sbs.umbc.edu/drop-and-withdrawal/", "title": "Drop and Withdraw", "topic": "withdrawal", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "academic_petitions", "url": "https://academicsuccess.umbc.edu/academic-policy/", "title": "Undergraduate Academic Policy (Petitions)", "topic": "repeat", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "repeat_petitions", "url": "https://academicsuccess.umbc.edu/course-repeat-petitions/", "title": "Course Repeat Petitions", "topic": "repeat", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "registration_info", "url": "https://registrar.umbc.edu/registration/information-about-registration/", "title": "Registration Information", "topic": "registration", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "waitlist", "url": "https://registrar.umbc.edu/registration/waitlist/", "title": "Waitlist FAQs", "topic": "registration", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "excess_credits", "url": "https://advising.umbc.edu/excess-credits/", "title": "Enrolling in Excess Credits", "topic": "registration", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "transfer_credit", "url": "https://registrar.umbc.edu/transfer-credits/transferring-coursework/", "title": "Transferring Coursework (Transfer Credit)", "topic": "transfer", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "transfer_credit_report", "url": "https://registrar.umbc.edu/transfer-credits/transfer-credit-report/", "title": "Transfer Credit Report", "topic": "transfer", "academic_year": "2026-2027", "temporal": false, "verified": false},
+  {"doc_id": "su_grading", "url": "https://registrar.umbc.edu/satisfactory-unsatisfactory-grading-method/", "title": "Satisfactory/Unsatisfactory Grading Method", "topic": "grading", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "grade_change", "url": "https://registrar.umbc.edu/grade-change-requests/", "title": "Grade Change Requests", "topic": "grading", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "degree_requirements", "url": "https://registrar.umbc.edu/degree-requirements/", "title": "Degree Requirements", "topic": "graduation", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "financialaid_enrollment", "url": "https://financialaid.umbc.edu/enrollment-changes/", "title": "Enrollment Changes and Financial Aid", "topic": "financial_aid", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "academic_conduct", "url": "https://academicconduct.umbc.edu/", "title": "Academic Integrity", "topic": "academic_integrity", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "reenrollment", "url": "https://enrollment.umbc.edu/absences_withdrawals_reenrollment/", "title": "Absences, Withdrawals, and Re-enrollment", "topic": "reenrollment", "academic_year": "2026-2027", "temporal": false, "verified": true},
+  {"doc_id": "enrollment_forms", "url": "https://registrar.umbc.edu/forms/enrollment-forms/", "title": "Enrollment Forms", "topic": "registration", "academic_year": "2026-2027", "temporal": false, "verified": false},
+
+  {"doc_id": "drop_withdraw_fall2026", "url": "https://sbs.umbc.edu/fall-2026-drop-withdraw/", "title": "Fall 2026 Drop/Withdraw Schedule", "topic": "withdrawal_deadline", "academic_year": "2026-2027", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_summer2026", "url": "https://sbs.umbc.edu/summer-2026-drop-withdrawal/", "title": "Summer 2026 Drop/Withdraw Schedule", "topic": "withdrawal_deadline", "academic_year": "2025-2026", "temporal": true, "verified": false},
+  {"doc_id": "drop_withdraw_spring2026", "url": "https://sbs.umbc.edu/archived/drop-withdrawal-spring-2026/", "title": "Spring 2026 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2025-2026", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_winter2026", "url": "https://sbs.umbc.edu/archived/drop-withdrawal-winter-2026/", "title": "Winter 2026 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2025-2026", "temporal": true, "verified": false},
+  {"doc_id": "drop_withdraw_spring2024", "url": "https://sbs.umbc.edu/archived/spring-2024-drop-withdrawal/", "title": "Spring 2024 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2023-2024", "temporal": true, "verified": false},
+  {"doc_id": "drop_withdraw_fall2023", "url": "https://sbs.umbc.edu/archived/fall-2023-drop-withdrawal/", "title": "Fall 2023 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2023-2024", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_summer2023", "url": "https://sbs.umbc.edu/archived/summer-2023-drop-withdrawal/", "title": "Summer 2023 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2022-2023", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_spring2023", "url": "https://sbs.umbc.edu/archived/spring-2023-drop-withdrawal-2/", "title": "Spring 2023 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2022-2023", "temporal": true, "verified": false},
+  {"doc_id": "drop_withdraw_spring2022", "url": "https://sbs.umbc.edu/archived/spring-2022-drop-withdrawal/", "title": "Spring 2022 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2021-2022", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_fall2021", "url": "https://sbs.umbc.edu/archived/fall-2021-drop-withdrawal/", "title": "Fall 2021 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2021-2022", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_fall2019", "url": "https://sbs.umbc.edu/archived/fall-2019-drop-withdrawal/", "title": "Fall 2019 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2019-2020", "temporal": true, "verified": true},
+  {"doc_id": "drop_withdraw_spring2019", "url": "https://sbs.umbc.edu/archived/spring-2019-drop-withdrawal-2/", "title": "Spring 2019 Drop/Withdrawal Schedule", "topic": "withdrawal_deadline", "academic_year": "2018-2019", "temporal": true, "verified": false}
 ]
