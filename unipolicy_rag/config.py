@@ -33,8 +33,8 @@ class Settings(BaseModel):
     eval_dir: Path = Path("data/outputs/eval")
 
     # --- Ingestion / chunking ---------------------------------------------
-    chunk_size: int = 400          # target tokens per passage
-    chunk_overlap: int = 50        # tokens shared between adjacent passages
+    chunk_size: int = 1200         # target chars per passage (≈300-400 tokens)
+    chunk_overlap: int = 100       # chars shared between adjacent passages
 
     # --- Retrieval ---------------------------------------------------------
     top_k: int = 5                 # passages fed to the generator (both RAG configs)

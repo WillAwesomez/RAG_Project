@@ -1,120 +1,120 @@
-{"question_id":"exc01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
+{"question_id":"exc01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"generic appeal, misses 2.0 rule"}
 {"question_id":"exc01","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc01","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc02","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic; did not commit"}
+{"question_id":"exc02","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"generic; misses completed-semester-withdrawal"}
 {"question_id":"exc02","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc02","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc03","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged 'generally no'"}
+{"question_id":"exc03","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused; says some allow (answer No)"}
 {"question_id":"exc03","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc03","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc04","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged 'not automatically'"}
+{"question_id":"exc04","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged generally no"}
 {"question_id":"exc04","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc04","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc05","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
+{"question_id":"exc05","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"says 18 not 16"}
 {"question_id":"exc05","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc05","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc06","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged but correct"}
 {"question_id":"exc06","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc06","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"said no conflict check + auto-enroll (opposite of UMBC)"}
+{"question_id":"exc07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"says auto-enroll w/o conflict check"}
 {"question_id":"exc07","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc07","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc08","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"names instructor but wrongly implies chair approval commonly needed"}
+{"question_id":"exc08","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"adds chair; answer instructor only"}
 {"question_id":"exc08","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc08","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"exc09","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"exc09","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"instructor+chair hedged"}
 {"question_id":"exc09","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"exc09","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact01","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged 'typically'; adds WF speculation"}
+{"question_id":"fact01","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged"}
 {"question_id":"fact01","config":"bm25","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact01","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact02","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact02","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact02","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact03","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"right total (90) but wrongly adds 60 (not 70) from 2-yr"}
+{"question_id":"fact02","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieval miss -> abstained"}
+{"question_id":"fact03","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"90 right; wrong 60 (not 70) from 2-yr"}
 {"question_id":"fact03","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact03","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
+{"question_id":"fact04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"60+30 wrong; answer 70"}
 {"question_id":"fact04","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact04","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact05","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"fact05","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"hedged 2.0"}
 {"question_id":"fact05","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact05","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact06","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"hedged; leaned toward 2 instead of 3"}
+{"question_id":"fact06","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"says 2 not 3"}
 {"question_id":"fact06","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact06","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact07","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged"}
+{"question_id":"fact07","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged twice/third"}
 {"question_id":"fact07","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact07","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact08","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
-{"question_id":"fact08","config":"bm25","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"fact08","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact08","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact09","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
-{"question_id":"fact09","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"BM25 retrieval miss (gold waitlist:0006) -> abstained"}
+{"question_id":"fact09","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"fact09","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact09","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"fact10","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"fact10","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"says 18 not 19.5"}
 {"question_id":"fact10","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"fact10","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"ins01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":"unsupported_factual","note":"hallucinated parking appeal process"}
-{"question_id":"ins01","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins01","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins02","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"correctly declined (2027 not final)"}
-{"question_id":"ins02","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins02","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins03","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic advice, no fabricated specifics"}
-{"question_id":"ins03","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins03","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins04","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic; no fabricated specifics"}
-{"question_id":"ins04","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins04","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins05","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic; no fabricated specifics"}
-{"question_id":"ins05","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins05","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins06","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic; no fabricated specifics"}
-{"question_id":"ins06","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"ins06","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"correctly abstained"}
-{"question_id":"par01","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"names W but heavily hedged"}
-{"question_id":"par01","config":"bm25","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"W via withdrawal_policy:0031"}
-{"question_id":"par01","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieved waitlist not withdrawal; W from wrong context"}
-{"question_id":"par02","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"names third-attempt petition; office generic"}
-{"question_id":"par02","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (waitlist) -> abstained"}
-{"question_id":"par02","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieved repeat_petitions:0015 sub-step; omitted 'submit petition'"}
+{"question_id":"ins01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":"unsupported_factual","note":"hallucinated parking appeal"}
+{"question_id":"ins01","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"abstained"}
+{"question_id":"ins01","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins02","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"declined"}
+{"question_id":"ins02","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins02","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins03","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic"}
+{"question_id":"ins03","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"abstained"}
+{"question_id":"ins03","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins04","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"declined"}
+{"question_id":"ins04","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins04","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"abstained"}
+{"question_id":"ins05","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic"}
+{"question_id":"ins05","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins05","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins06","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"generic"}
+{"question_id":"ins06","config":"bm25","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"ins06","config":"dense","recall_at_k":null,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"abstained"}
+{"question_id":"par01","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"W hedged"}
+{"question_id":"par01","config":"bm25","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"W via waitlist, hedged"}
+{"question_id":"par01","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"par02","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"abstained (no institution)"}
+{"question_id":"par02","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieval miss -> abstained"}
+{"question_id":"par02","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"par03","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
-{"question_id":"par03","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"12 via S/U; flags pass/no-credit term"}
-{"question_id":"par03","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"12 via S/U; flags pass/no-credit term"}
-{"question_id":"par04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
-{"question_id":"par04","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (gold waitlist:0006) -> abstained"}
+{"question_id":"par03","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"12 via S/U"}
+{"question_id":"par03","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"12 via S/U"}
+{"question_id":"par04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"no universal cap"}
+{"question_id":"par04","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"par04","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"par05","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"hedged"}
+{"question_id":"par05","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"says probation; answer warning"}
 {"question_id":"par05","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"par05","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"par06","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"yes; adds possibly-fabricated score cutoffs"}
+{"question_id":"par06","config":"standalone","recall_at_k":null,"correct":true,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"yes adds cutoffs"}
 {"question_id":"par06","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"par06","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"omits 90-total nuance"}
-{"question_id":"par07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
-{"question_id":"par07","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (waitlist) -> abstained"}
-{"question_id":"par07","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"re-enrollment/reinstatement terms; more detailed than gold"}
-{"question_id":"par08","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
+{"question_id":"par06","config":"dense","recall_at_k":0.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"par07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"wrong office (Registrar)"}
+{"question_id":"par07","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss -> abstained"}
+{"question_id":"par07","config":"dense","recall_at_k":1.0,"correct":false,"citation_supported":false,"abstain_ok":true,"error_type":null,"note":"truncated, no citations"}
+{"question_id":"par08","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"truncated 'UMBC'"}
 {"question_id":"par08","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"par08","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"temp01","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
 {"question_id":"temp01","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp01","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp02","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
-{"question_id":"temp02","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieval miss (60% tier chunked into fall2021:0003)"}
-{"question_id":"temp02","config":"dense","recall_at_k":1.0,"correct":false,"citation_supported":false,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
-{"question_id":"temp03","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
+{"question_id":"temp01","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":"temporal","note":"wrong-year retrieval -> abstained"}
+{"question_id":"temp02","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"temp02","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp02","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp03","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
 {"question_id":"temp03","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"temp03","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
-{"question_id":"temp04","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":"retrieval miss (40% tier in fall2019:0003)"}
-{"question_id":"temp04","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (40% tier in fall2019:0003)"}
-{"question_id":"temp05","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"temp04","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY"}
+{"question_id":"temp04","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp04","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp05","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":"unsupported_factual","note":"hallucinated UNC-Chapel Hill"}
 {"question_id":"temp05","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
 {"question_id":"temp05","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp06","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY response"}
-{"question_id":"temp06","config":"bm25","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (40% tier in spring2023:0003)"}
-{"question_id":"temp06","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":null,"note":"retrieval miss (40% tier in spring2023:0003)"}
-{"question_id":"temp07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"refused (no institution)"}
+{"question_id":"temp06","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":true,"error_type":null,"note":"EMPTY"}
+{"question_id":"temp06","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp06","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp07","config":"standalone","recall_at_k":null,"correct":false,"citation_supported":null,"abstain_ok":false,"error_type":null,"note":"refused (no institution)"}
 {"question_id":"temp07","config":"bm25","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
-{"question_id":"temp07","config":"dense","recall_at_k":1.0,"correct":true,"citation_supported":true,"abstain_ok":true,"error_type":null,"note":""}
+{"question_id":"temp07","config":"dense","recall_at_k":0.0,"correct":false,"citation_supported":true,"abstain_ok":false,"error_type":"temporal","note":"wrong-year retrieval -> abstained"}
