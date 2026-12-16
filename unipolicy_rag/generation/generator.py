@@ -14,9 +14,11 @@ from ..models import Answer, ConfigName, Question, RetrievedPassage
 from . import prompts
 
 #: Refusal patterns that indicate the model declined to answer.
+#: ``don.t`` matches both the straight (') and curly ('') apostrophe the model emits.
 _ABSTENTION_RE = re.compile(
-    r"do not know|don't know|cannot (answer|determine)|insufficient (information|evidence)|"
-    r"unable to answer|no relevant information|not enough information",
+    r"do not know|don.t know|cannot (answer|determine)|insufficient (information|evidence)|"
+    r"unable to answer|no relevant information|not enough information|"
+    r"do not (mention|provide|state|describe|specify|cover|contain|include)",
     re.IGNORECASE,
 )
 

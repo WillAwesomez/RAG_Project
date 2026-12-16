@@ -29,6 +29,7 @@ class Settings(BaseModel):
     passages_path: Path = Path("data/processed/passages.jsonl")
     questions_path: Path = Path("data/benchmark/questions.jsonl")
     predictions_dir: Path = Path("data/outputs/predictions")
+    retrieval_dir: Path = Path("data/outputs/retrieval")
     eval_dir: Path = Path("data/outputs/eval")
 
     # --- Ingestion / chunking ---------------------------------------------
@@ -42,6 +43,11 @@ class Settings(BaseModel):
     # --- Generation (shared decoding settings) -----------------------------
     llm_temperature: float = 0.0   # 0 = deterministic, keeps comparison controlled
     llm_max_tokens: int = 512
+
+    # --- LLM provider -------------------------------------------------------
+    llm_provider: str = "deepseek"  # "deepseek" | "mock"
+    deepseek_model: str = "deepseek-flash"  # "deepseek-flash" | "deepseek-v4-pro"
+    deepseek_base_url: str = "https://api.deepseek.com"
 
     # --- Evaluation --------------------------------------------------------
     recall_ks: list[int] = [1, 5]  # k values for Recall@k

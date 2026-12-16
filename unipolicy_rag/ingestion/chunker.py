@@ -44,7 +44,13 @@ def build_passages(docs: list[Document], settings: Settings) -> list[Passage]:
     passages: list[Passage] = []
     for chunk in chunks:
         doc_id = chunk.metadata.get("doc_id", "unknown")
+        title = chunk.metadata.get("title")
         text = chunk.page_content
+        # Prepend the page title so the semester/year (e.g. "Fall 2023") stays
+        # retrievable — extract_main_text strips it from the body. Without this,
+        # the archived drop/withdraw pages are indistinguishable to retrieval.
+        if title:
+            text = f"{title}\n{text}"
 
         idx = counters.get(doc_id, 0)
         counters[doc_id] = idx + 1

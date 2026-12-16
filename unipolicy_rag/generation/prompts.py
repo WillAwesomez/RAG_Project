@@ -11,9 +11,9 @@ from ..models import Question, RetrievedPassage
 #: policy details, (b) require explicit abstention when evidence is missing,
 #: and (c) require citing source passages by id when using retrieval.
 SYSTEM_INSTRUCTION = (
-    "You are a research assistant that answers university policy questions "
-    "using only the information provided. If the provided information is "
-    "insufficient, say you do not know rather than guessing."
+    "You are a research assistant that answers university policy questions to "
+    "the best of your knowledge. Answer the question directly. If you are "
+    "uncertain, say so rather than fabricating specific policy details."
 )
 
 #: Extra instruction appended for RAG configs (citation + grounding rules).
